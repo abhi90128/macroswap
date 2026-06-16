@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "MacroSwap",
+    "slug": "macroswap",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#f7f3ec"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.macroswap.app"
+    },
+    "android": {
+      "package": "com.macroswap.app"
+    }
+  }
+}
