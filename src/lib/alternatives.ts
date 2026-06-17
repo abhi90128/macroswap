@@ -37,7 +37,7 @@ export function findBestFood(query: string, allFoods: Food[]) {
     }))
     .sort((a, b) => b.score - a.score)[0];
 
-  return fuzzyMatch && fuzzyMatch.score >= 0.55 ? fuzzyMatch.food : null;
+  return fuzzyMatch && fuzzyMatch.score >= 0.85 ? fuzzyMatch.food : null;
 }
 
 export function buildAlternatives(

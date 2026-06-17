@@ -26,8 +26,8 @@ export async function searchUsdaFoods(
 
   const response = await fetch(`${FDC_SEARCH_URL}?${params.toString()}`, {
     body: JSON.stringify({
-      dataType: ["Foundation", "SR Legacy", "Survey (FNDDS)"],
-      pageSize: 10,
+      dataType: ["Foundation", "SR Legacy"],
+      pageSize: 25,
       query
     }),
     headers: {

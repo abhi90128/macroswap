@@ -1,6 +1,8 @@
+import { searchUsdaFoods } from "./src/services/usda";
 import { Ionicons } from "@expo/vector-icons";
 import { StatusBar } from "expo-status-bar";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+
 import {
   Keyboard,
   Pressable,
@@ -27,11 +29,14 @@ export default function App() {
   const [query, setQuery] = useState("chicken");
   const [submittedQuery, setSubmittedQuery] = useState("chicken");
   const [dietFilter, setDietFilter] = useState<DietFilter>("all");
+  const [usdaFood, setUsdaFood] = useState<Food | null>(null);
+  const apiKey = "YS7xGUSxYPQndJTCWnDKQQK08Jkdyw7DFQaHRf3a";
+const localFood = useMemo(
+  () => findBestFood(submittedQuery, foods),
+  [submittedQuery]
+);
 
-  const selectedFood = useMemo(
-    () => findBestFood(submittedQuery, foods),
-    [submittedQuery]
-  );
+const selectedFood = usdaFood || localFood;
 
   const alternatives = useMemo(
     () =>
@@ -45,7 +50,38 @@ export default function App() {
     setSubmittedQuery(query.trim());
     Keyboard.dismiss();
   };
+useEffect(() => {
+  async function loadFood() {
+    if (!submittedQuery) return;
 
+    const localMatch = findBestFood(submittedQuery, foods);
+
+    if (localMatch) {
+      setUsdaFood(null);
+      return;
+    }
+
+    try {
+      const results = await searchUsdaFoods(submittedQuery, apiKey);
+
+      if (results.length > 0) {
+        const bestMatch =
+  results.find(food =>
+    food.name.toLowerCase().includes(submittedQuery.toLowerCase())
+  ) || results[0];
+
+setUsdaFood(bestMatch);
+      } else {
+        setUsdaFood(null);
+      }
+    } catch (error) {
+      console.error(error);
+      setUsdaFood(null);
+    }
+  }
+
+  loadFood();
+}, [submittedQuery]);
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar style="dark" />
